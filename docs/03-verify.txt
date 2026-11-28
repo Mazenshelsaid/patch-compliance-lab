@@ -1,0 +1,36 @@
+
+== dpkg audit
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ labtool              Demo package for rehearsing a failed upgrade
+
+== apt-get check
+Reading package lists...
+Building dependency tree...
+Reading state information...
+
+== service health
+service: active (enabled: enabled)
+nginx version: nginx/1.18.0 (Ubuntu)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+GET http://127.0.0.1/ -> HTTP 200
+
+== held packages
+jq
+libjq1
+
+== still pending
+iproute2/jammy-updates 5.15.0-1ubuntu2.2 amd64 [upgradable from: 5.15.0-1ubuntu2]
+jq/jammy-updates,jammy-security 1.6-2.1ubuntu3.2 amd64 [upgradable from: 1.6-2.1ubuntu3]
+libjq1/jammy-updates,jammy-security 1.6-2.1ubuntu3.2 amd64 [upgradable from: 1.6-2.1ubuntu3]
+libldap-2.5-0/jammy-updates 2.5.20+dfsg-0ubuntu0.22.04.1 amd64 [upgradable from: 2.5.11+dfsg-1~exp1ubuntu3]
+libsasl2-2/jammy-updates 2.1.27+dfsg2-3ubuntu1.2 amd64 [upgradable from: 2.1.27+dfsg2-3ubuntu1]
+libsasl2-modules-db/jammy-updates 2.1.27+dfsg2-3ubuntu1.2 amd64 [upgradable from: 2.1.27+dfsg2-3ubuntu1]
+libxtables12/jammy-updates 1.8.7-1ubuntu5.2 amd64 [upgradable from: 1.8.7-1ubuntu5]
+
+== reboot flag
+no reboot required
+
+== failed units

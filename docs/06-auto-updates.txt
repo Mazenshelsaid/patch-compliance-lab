@@ -1,0 +1,69 @@
+
+== package
+unattended-upgrades	2.8ubuntu1
+
+== write configuration
+-rw-r--r-- 1 root root 168 Nov 28 10:23 /etc/apt/apt.conf.d/20auto-upgrades
+-rw-r--r-- 1 root root 296 Nov 28 10:23 /etc/apt/apt.conf.d/52lab-unattended-upgrades
+
+== effective settings
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+Unattended-Upgrade::Package-Blacklist "";
+Unattended-Upgrade::Package-Blacklist:: "jq";
+Unattended-Upgrade::Package-Blacklist:: "libjq1";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+
+== dry run
+Allowed origins are: o=Ubuntu,a=jammy, o=Ubuntu,a=jammy-security, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security
+Initial blacklist: jq libjq1
+Initial whitelist (not strict): 
+skipping blacklisted package jq
+pkg jq package has been blacklisted
+pkgs that look like they should be upgraded: libldap-2.5-0
+Packages blacklist due to conffile prompts: []
+Packages that will be upgraded: libldap-2.5-0
+
+== real run
+Enabled logging to syslog via daemon facility 
+Checking if system is running on battery is skipped. Please install powermgmt-base package to check power status and skip installing updates when the system is running on battery.
+Checking if connection is metered is skipped. Please install python3-gi package to detect metered connections and skip downloading updates.
+Starting unattended upgrades script
+Allowed origins are: o=Ubuntu,a=jammy, o=Ubuntu,a=jammy-security, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security
+Initial blacklist: jq libjq1
+Initial whitelist (not strict): 
+Packages that will be upgraded: libldap-2.5-0
+Writing dpkg log to /var/log/unattended-upgrades/unattended-upgrades-dpkg.log
+debconf: delaying package configuration, since apt-utils is not installed
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9538 files and directories currently installed.)
+Preparing to unpack .../libldap-2.5-0_2.5.16+dfsg-0ubuntu0.22.04.2_amd64.deb ...
+Unpacking libldap-2.5-0:amd64 (2.5.16+dfsg-0ubuntu0.22.04.2) over (2.5.11+dfsg-1~exp1ubuntu3) ...
+Setting up libldap-2.5-0:amd64 (2.5.16+dfsg-0ubuntu0.22.04.2) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+All upgrades installed
+Package jq is marked to be held back.
+Package libjq1 is marked to be held back.
+
+== timers
+NEXT                        LEFT     LAST                        PASSED       UNIT                    ACTIVATES
+Sat 2026-11-28 20:10:15 UTC 9h left  Sat 2026-11-28 10:22:24 UTC 1min 43s ago apt-daily.timer         apt-daily.service
+Sun 2026-11-29 06:56:45 UTC 20h left Sat 2026-11-28 10:22:24 UTC 1min 43s ago apt-daily-upgrade.timer apt-daily-upgrade.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+== unattended-upgrades log
+2026-11-28 10:23:57,605 INFO Enabled logging to syslog via daemon facility 
+2026-11-28 10:23:57,606 INFO Checking if system is running on battery is skipped. Please install powermgmt-base package to check power status and skip installing updates when the system is running on battery.
+2026-11-28 10:23:57,606 INFO Checking if connection is metered is skipped. Please install python3-gi package to detect metered connections and skip downloading updates.
+2026-11-28 10:23:57,607 INFO Starting unattended upgrades script
+2026-11-28 10:23:57,608 INFO Allowed origins are: o=Ubuntu,a=jammy, o=Ubuntu,a=jammy-security, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security
+2026-11-28 10:23:57,608 INFO Initial blacklist: jq libjq1
+2026-11-28 10:23:57,609 INFO Initial whitelist (not strict): 
+2026-11-28 10:24:03,666 INFO Packages that will be upgraded: libldap-2.5-0
+2026-11-28 10:24:03,667 INFO Writing dpkg log to /var/log/unattended-upgrades/unattended-upgrades-dpkg.log
+2026-11-28 10:24:06,965 INFO All upgrades installed
+2026-11-28 10:24:07,459 INFO Package jq is marked to be held back.
+2026-11-28 10:24:07,491 INFO Package libjq1 is marked to be held back.

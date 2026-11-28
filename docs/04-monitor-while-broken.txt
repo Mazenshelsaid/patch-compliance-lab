@@ -1,0 +1,15 @@
+[FAIL] dpkg reports packages in a bad state:
+         The following packages are only half configured, probably due to problems
+         configuring them the first time.  The configuration should be retried using
+         dpkg --configure <package> or the configure menu option in dselect:
+          labtool              Demo package for rehearsing a failed upgrade
+[ok]   no reboot flag (/var/run/reboot-required)
+[ok]   nginx is active
+[warn] apt-daily.timer is not active
+[warn] apt-daily-upgrade.timer is not active
+[warn] no unattended-upgrades log yet
+[warn] pending update check skipped while dpkg is in a bad state
+[warn] pid 53 (dbus-daemon) uses a replaced library, restart the service
+[warn] pid 58 (unattended-upgr) uses a replaced library, restart the service
+
+result: 1 problem(s) need attention

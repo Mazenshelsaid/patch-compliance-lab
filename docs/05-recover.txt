@@ -1,0 +1,130 @@
+
+== 1. what is broken
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ labtool              Demo package for rehearsing a failed upgrade
+
+
+== 2. why it failed
+2026-11-28 10:23:26 upgrade labtool:all 1.0 1.1
+2026-11-28 10:23:26 status half-configured labtool:all 1.0
+2026-11-28 10:23:26 status unpacked labtool:all 1.0
+2026-11-28 10:23:26 status half-installed labtool:all 1.0
+2026-11-28 10:23:26 status unpacked labtool:all 1.1
+2026-11-28 10:23:30 configure labtool:all 1.1 <none>
+2026-11-28 10:23:30 status unpacked labtool:all 1.1
+2026-11-28 10:23:30 status half-configured labtool:all 1.1
+labtool: pre-flight marker /etc/labtool/ready is missing, refusing to configure
+dpkg: error processing package labtool (--configure):
+ installed labtool package post-installation script subprocess returned error exit status 1
+
+== 3. fix the cause
+labtool 1.1 will not configure until an approval marker exists
+-rw-r--r-- 1 root root 0 Nov 28 10:23 /etc/labtool/ready
+
+== 4. finish the interrupted configuration
+Setting up labtool (1.1) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+0 upgraded, 0 newly installed, 0 to remove and 7 not upgraded.
+
+== 5. verify
+dpkg audit: []
+Building dependency tree...
+Reading state information...
+PACKAGE              VERSION                      STATE
+ca-certificates      20260816ubuntu0.22.04.2      ii 
+curl                 7.81.0-1ubuntu1.30           ii 
+labtool              1.1                          ii 
+libbpf0              1:0.5.0-1ubuntu22.04.1       ii 
+libbrotli1           1.0.9-2ubuntu0.1             ii 
+libcap2-bin          1:2.44-1ubuntu0.22.04.3      ii 
+libcurl4             7.81.0-1ubuntu1.30           ii 
+libelf1              0.186-1ubuntu0.2             ii 
+libexpat1            2.4.7-1ubuntu0.10            ii 
+libfreetype6         2.11.1+dfsg-1ubuntu0.4       ii 
+libgd3               2.3.0-2ubuntu2.3             ii 
+libgssapi-krb5-2     1.19.2-2ubuntu0.12           ii 
+libjbig0             2.1-3.1ubuntu0.22.04.1       ii 
+libk5crypto3         1.19.2-2ubuntu0.12           ii 
+libkrb5-3            1.19.2-2ubuntu0.12           ii 
+libkrb5support0      1.19.2-2ubuntu0.12           ii 
+libnghttp2-14        1.43.0-1ubuntu0.4            ii 
+libnginx-mod-http-geoip2 1.18.0-6ubuntu14.24          ii 
+libnginx-mod-http-image-filter 1.18.0-6ubuntu14.24          ii 
+libnginx-mod-http-xslt-filter 1.18.0-6ubuntu14.24          ii 
+libnginx-mod-mail    1.18.0-6ubuntu14.24          ii 
+libnginx-mod-stream  1.18.0-6ubuntu14.24          ii 
+libnginx-mod-stream-geoip2 1.18.0-6ubuntu14.24          ii 
+libpng16-16          1.6.37-3ubuntu0.7            ii 
+libssh-4             0.9.6-2ubuntu0.22.04.9       ii 
+libtiff5             4.3.0-6ubuntu0.14            ii 
+libwebp7             1.2.2-2ubuntu0.22.04.2       ii 
+libx11-6             2:1.7.5-1ubuntu0.4           ii 
+libx11-data          2:1.7.5-1ubuntu0.4           ii 
+libxml2              2.9.13+dfsg-1ubuntu0.14      ii 
+libxpm4              1:3.5.12-1ubuntu0.22.04.4    ii 
+libxslt1.1           1.1.34-4ubuntu0.22.04.5      ii 
+nginx                1.18.0-6ubuntu14.24          ii 
+nginx-common         1.18.0-6ubuntu14.24          ii 
+nginx-core           1.18.0-6ubuntu14.24          ii 
+openssl              3.0.2-0ubuntu1.30            ii 
+tzdata               2026f-0ubuntu0.22.04.1       ii 
+jq                   1.6-2.1ubuntu3               hi 
+libjq1               1.6-2.1ubuntu3               hi 
+
+service: active (enabled: enabled)
+nginx version: nginx/1.18.0 (Ubuntu)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+GET http://127.0.0.1/ -> HTTP 200
+
+== patch table (final)
+| Package | Current | Candidate | Source | Action | Result | Note |
+|---|---|---|---|---|---|---|
+| ca-certificates | 20211016 | 20260816ubuntu0.22.04.2 | security | apply | upgraded | - |
+| curl | 7.81.0-1 | 7.81.0-1ubuntu1.30 | security | apply | upgraded | - |
+| iproute2 | 5.15.0-1ubuntu2 | 5.15.0-1ubuntu2.2 | updates | defer | deferred | outside this window |
+| jq | 1.6-2.1ubuntu3 | 1.6-2.1ubuntu3.2 | security | hold | held back | held for a compatibility test; review next window |
+| labtool | 1.0 | 1.1 | other | apply | upgraded after recovery | - |
+| libbpf0 | 1:0.5.0-1 | 1:0.5.0-1ubuntu22.04.1 | security | apply | upgraded | - |
+| libbrotli1 | 1.0.9-2build6 | 1.0.9-2ubuntu0.1 | security | apply | upgraded | - |
+| libcap2-bin | 1:2.44-1build3 | 1:2.44-1ubuntu0.22.04.3 | security | apply | upgraded | - |
+| libcurl4 | 7.81.0-1 | 7.81.0-1ubuntu1.30 | security | apply | upgraded | - |
+| libelf1 | 0.186-1build1 | 0.186-1ubuntu0.2 | security | apply | upgraded | - |
+| libexpat1 | 2.4.7-1 | 2.4.7-1ubuntu0.10 | security | apply | upgraded | - |
+| libfreetype6 | 2.11.1+dfsg-1build1 | 2.11.1+dfsg-1ubuntu0.4 | security | apply | upgraded | - |
+| libgd3 | 2.3.0-2ubuntu2 | 2.3.0-2ubuntu2.3 | security | apply | upgraded | - |
+| libgssapi-krb5-2 | 1.19.2-2ubuntu0.10 | 1.19.2-2ubuntu0.12 | security | apply | upgraded | - |
+| libjbig0 | 2.1-3.1build3 | 2.1-3.1ubuntu0.22.04.1 | security | apply | upgraded | - |
+| libjq1 | 1.6-2.1ubuntu3 | 1.6-2.1ubuntu3.2 | security | hold | held back | held for a compatibility test; review next window |
+| libk5crypto3 | 1.19.2-2ubuntu0.10 | 1.19.2-2ubuntu0.12 | security | apply | upgraded | - |
+| libkrb5-3 | 1.19.2-2ubuntu0.10 | 1.19.2-2ubuntu0.12 | security | apply | upgraded | - |
+| libkrb5support0 | 1.19.2-2ubuntu0.10 | 1.19.2-2ubuntu0.12 | security | apply | upgraded | - |
+| libldap-2.5-0 | 2.5.11+dfsg-1~exp1ubuntu3 | 2.5.20+dfsg-0ubuntu0.22.04.1 | updates | defer | deferred | outside this window |
+| libnghttp2-14 | 1.43.0-1build3 | 1.43.0-1ubuntu0.4 | security | apply | upgraded | - |
+| libnginx-mod-http-geoip2 | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| libnginx-mod-http-image-filter | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| libnginx-mod-http-xslt-filter | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| libnginx-mod-mail | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| libnginx-mod-stream | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| libnginx-mod-stream-geoip2 | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| libpng16-16 | 1.6.37-3build5 | 1.6.37-3ubuntu0.7 | security | apply | upgraded | - |
+| libsasl2-2 | 2.1.27+dfsg2-3ubuntu1 | 2.1.27+dfsg2-3ubuntu1.2 | updates | defer | deferred | outside this window |
+| libsasl2-modules-db | 2.1.27+dfsg2-3ubuntu1 | 2.1.27+dfsg2-3ubuntu1.2 | updates | defer | deferred | outside this window |
+| libssh-4 | 0.9.6-2build1 | 0.9.6-2ubuntu0.22.04.9 | security | apply | upgraded | - |
+| libtiff5 | 4.3.0-6 | 4.3.0-6ubuntu0.14 | security | apply | upgraded | - |
+| libwebp7 | 1.2.2-2 | 1.2.2-2ubuntu0.22.04.2 | security | apply | upgraded | - |
+| libx11-6 | 2:1.7.5-1 | 2:1.7.5-1ubuntu0.4 | security | apply | upgraded | - |
+| libx11-data | 2:1.7.5-1 | 2:1.7.5-1ubuntu0.4 | security | apply | upgraded | - |
+| libxml2 | 2.9.13+dfsg-1build1 | 2.9.13+dfsg-1ubuntu0.14 | security | apply | upgraded | - |
+| libxpm4 | 1:3.5.12-1build2 | 1:3.5.12-1ubuntu0.22.04.4 | security | apply | upgraded | - |
+| libxslt1.1 | 1.1.34-4build2 | 1.1.34-4ubuntu0.22.04.5 | security | apply | upgraded | - |
+| libxtables12 | 1.8.7-1ubuntu5 | 1.8.7-1ubuntu5.2 | updates | defer | deferred | outside this window |
+| nginx | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| nginx-common | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| nginx-core | 1.18.0-6ubuntu14 | 1.18.0-6ubuntu14.24 | security | apply | upgraded | - |
+| openssl | 3.0.2-0ubuntu1 | 3.0.2-0ubuntu1.30 | security | apply | upgraded | - |
+| tzdata | 2022a-0ubuntu1 | 2026f-0ubuntu0.22.04.1 | security | apply | upgraded | - |

@@ -1,0 +1,13 @@
+[ok]   dpkg audit is clean
+[ok]   no reboot flag (/var/run/reboot-required)
+[ok]   nginx is active
+[ok]   apt-daily.timer is active
+[ok]   apt-daily-upgrade.timer is active
+[ok]   unattended-upgrades log has no errors
+[FAIL] pending security updates:
+         jq/jammy-updates,jammy-security 1.6-2.1ubuntu3.2 amd64 [upgradable from: 1.6-2.1ubuntu3]
+         libjq1/jammy-updates,jammy-security 1.6-2.1ubuntu3.2 amd64 [upgradable from: 1.6-2.1ubuntu3]
+[warn] pid 53 (dbus-daemon) uses a replaced library, restart the service
+[warn] pid 58 (unattended-upgr) uses a replaced library, restart the service
+
+result: 1 problem(s) need attention
